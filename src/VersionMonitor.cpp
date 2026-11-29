@@ -241,6 +241,7 @@ QJsonArray VersionMonitor::toJson(const QHash<QString, Running>& runningByApp) c
         o["stale"]          = stale;
         o["group"]          = t.group.isEmpty() ? QStringLiteral("service") : t.group;
         o["updatable"]      = t.updatable;
+        o["vendored"]       = t.vendored;
         if (!t.kind.isEmpty())
             o["kind"] = t.kind;
         arr.append(o);

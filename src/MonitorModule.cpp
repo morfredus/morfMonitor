@@ -1544,7 +1544,11 @@ QJsonObject MonitorModule::servicesJson() {
             t.owner = p.repoOwner;
             t.repo = p.repo;
             t.group = QStringLiteral("ecosystem");
-            t.updatable = false;
+            // Bibliotheque embarquee : pas de mise a jour propre (alignee avec celle
+            // des projets qui l'embarquent). Outil a clone git : mise a jour par
+            // l'agent morfUpdate (fast-forward du clone).
+            t.vendored = p.local.startsWith(QLatin1String("vendor_"));
+            t.updatable = !t.vendored;
             t.kind = p.kind;
             if (!p.release.isEmpty())
                 t.releaseMode = p.release;

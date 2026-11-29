@@ -3,6 +3,17 @@
 Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 et du [versionnage sémantique](https://semver.org/lang/fr/). 
 
+## [0.28.0] - 2026-11-29
+
+### Added
+
+- Tools (morfTools, morfPackages) can now be updated from the Services tab, in a new "Outils du parc" card: version on this machine, latest release and the same "Mettre à jour" button, progress and failure display as for services. The request goes to the local morfUpdate agent, which fast-forwards the git clone of the tool (see the `clone_targets` list of morfUpdate 0.11.0). morfUpdate itself is not listed: it cannot update itself.
+
+### Changed
+
+- Vendored libraries (morfBeacon, morfDeploy) left the Services tab: they now have their own read-only "Bibliothèques embarquées" card in the Ecosystem tab (embedded version vs latest release, no button), since they are never installed on their own and are aligned when the projects embedding them are updated. The versions API gains a `vendored` flag.
+- Vendored morfUpdate resynchronised to 0.11.0 (version file only; the core is unchanged).
+
 ## [0.27.1] - 2026-11-26
 
 ### Fixed

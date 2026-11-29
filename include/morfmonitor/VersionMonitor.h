@@ -44,7 +44,10 @@ public:
         QString owner;   // propriétaire GitHub (défaut morfredus)
         QString repo;    // dépôt ; vide => pas de vérification
         QString group = QStringLiteral("service");  // service | ecosystem
-        bool    updatable = true;                   // false : pas de bouton (agent, outils)
+        bool    updatable = true;                   // false : pas de bouton (agent, bibliotheques)
+        // Bibliotheque embarquee (morfBeacon, morfDeploy) : compilee dans les projets
+        // qui s'en servent, jamais installee seule. Affichee a part, sans action.
+        bool    vendored = false;
         QString kind;                               // library | tool (groupe ecosystem)
         // github_latest : /releases/latest (services, morfTools).
         // semver_tags   : refs/tags/vX.Y.Z (morfPackages : /latest et la

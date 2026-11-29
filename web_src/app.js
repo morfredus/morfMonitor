@@ -900,27 +900,31 @@ function renderServices(all) {
           'La liste vient de morfsystem.json (clé systemd_services). Sous Windows, ' +
           'systemd n’existe pas : cette section reste vide par construction.'));
 
-  const eco = (s.versions || []).filter((v) => v.group === 'ecosystem');
-  el('c-ecosystem-libs').innerHTML = header('Bibliothèques et outils', `${eco.length}`) +
-    (eco.length
+  // Outils du parc (morfTools, morfPackages) : un clone git sur la machine, mis à
+  // jour par l'agent morfUpdate comme un service. Les bibliothèques embarquées
+  // (morfBeacon, morfDeploy) n'ont aucune installation propre : elles vivent dans
+  // la carte « Bibliothèques embarquées » de l'onglet Écosystème, sans action.
+  const tools = (s.versions || []).filter((v) => v.group === 'ecosystem' && !v.vendored);
+  el('c-ecosystem-libs').innerHTML = header('Outils du parc', `${tools.length}`) +
+    (tools.length
       ? `<div class="unavailable" style="margin:.2rem 0 .6rem">` +
-        `Releases GitHub, hors morfSystem. Beacon et Deploy : copie vendorée compilée dans ` +
-        `ce morfMonitor. Packages et Tools : fichier VERSION d’un clone voisin s’il existe. ` +
-        `Pas de bouton : ces projets ne s’installent pas via l’agent local.</div>` +
+        `Clones git de cette machine (fichier VERSION). « Mettre à jour » avance le clone ` +
+        `jusqu'au tag de la release, sans rien écraser : refus si le clone a des ` +
+        `modifications locales ou diverge. morfUpdate n'est pas listé : il ne peut pas ` +
+        `se mettre à jour lui-même, sa mise à jour reste manuelle.</div>` +
         `<div class="tbl-wrap"><table><thead><tr>
-           <th>Projet</th><th>Rôle</th>
+           <th>Outil</th>
            <th class="mono">Version locale</th><th class="mono">Dernière release</th>
            <th>Mise à jour</th>
          </tr></thead><tbody>` +
-        eco.map((v) => `<tr>
+        tools.map((v) => `<tr>
           <td>${esc(v.service)}</td>
-          <td class="mono">${esc(v.kind || '-')}</td>
           <td class="mono">${runCell(v)}</td>
           <td class="mono">${esc(v.latest || '-')}</td>
-          <td>${versionBadge(v)}</td>
+          <td>${updateCell(v)}</td>
         </tr>`).join('') + `</tbody></table></div>`
-      : unavailable('Aucun projet d’écosystème déclaré.',
-          'Ajouter ecosystem_projects dans morfsystem.json (morfBeacon, morfDeploy, morfPackages, morfTools), puis déployer la config partagée.'));
+      : unavailable('Aucun outil déclaré.',
+          'Ajouter ecosystem_projects dans morfsystem.json (morfTools, morfPackages), puis déployer la config partagée.'));
 
   const probes = s.network || [];
   const grace = s.network_grace;
@@ -1031,6 +1035,31 @@ function renderEcosysteme(all) {
     (a) => !(a.role !== 'device' && a.host && off.has(a.host)));
   const hidden = (s.beacon || []).length - apps.length;
   const offlineAfter = s.beacon_offline_after_s;
+
+  // Bibliothèques embarquées : jamais installées ni exécutées seules, elles sont
+  // compilées dans les projets qui s'en servent. Aucune mise à jour à gérer ici : la
+  // version s'aligne quand ces projets sont mis à jour. Carte informative.
+  const vendored = ((all.services || {}).versions || []).filter((v) => v.vendored);
+  el('c-vendored').innerHTML = header('Bibliothèques embarquées', `${vendored.length}`) +
+    (vendored.length
+      ? `<div class="unavailable" style="margin:.2rem 0 .6rem">` +
+        `Copies vendorées dans les projets qui s'en servent : la version indiquée est celle ` +
+        `compilée dans ce morfMonitor. Rien à installer ni à mettre à jour ici, elle ` +
+        `s'aligne lors de la mise à jour des projets concernés.</div>` +
+        `<div class="tbl-wrap"><table><thead><tr>
+           <th>Bibliothèque</th><th class="mono">Version embarquée</th>
+           <th class="mono">Dernière release</th><th>Alignement</th>
+         </tr></thead><tbody>` +
+        vendored.map((v) => `<tr>
+          <td>${esc(v.service)}</td>
+          <td class="mono">${runCell(v)}</td>
+          <td class="mono">${esc(v.latest || '-')}</td>
+          <td>${v.state === 'Mise à jour disponible'
+              ? badge('off', 'release plus récente publiée')
+              : versionBadge(v)}</td>
+        </tr>`).join('') + `</tbody></table></div>`
+      : unavailable('Aucune bibliothèque embarquée déclarée.',
+          'Voir ecosystem_projects dans morfsystem.json (morfBeacon, morfDeploy).'));
 
   el('c-beacon').innerHTML =
     header('Services découverts via morfBeacon',
@@ -1248,7 +1277,7 @@ function setConn(kind, text) {
 // la ou il s'agit d'une configuration - c'est le contraire du diagnostic.
 function showServiceProblem(title, detail) {
   const block = header('Diagnostic') + unavailable(title, detail);
-  ['c-machine', 'c-interfaces', 'c-systemd', 'c-ecosystem-libs', 'c-beacon', 'c-anomalies'].forEach((id) => {
+  ['c-machine', 'c-interfaces', 'c-systemd', 'c-ecosystem-libs', 'c-vendored', 'c-beacon', 'c-anomalies'].forEach((id) => {
     const node = el(id);
     if (node) node.innerHTML = block;
   });

@@ -99,7 +99,7 @@
     { "app": "morfSync",      "label": "morfSync",      "enabled": true },
     { "app": "morfDashboard", "label": "morfDashboard", "enabled": true }
   ],
-  "_comment_ecosystem_projects": "Projets morf* sans unité systemd ici : bibliothèques vendorées et outils. Pas morfSystem (documentation).",
+  "_comment_ecosystem_projects": "Projets morf* sans unité systemd ici. local = vendor_beacon | vendor_deploy : bibliothèque EMBARQUÉE (copie compilée dans morfMonitor), affichée à part dans l'onglet Écosystème, sans action (sa version s'aligne à la mise à jour des projets qui l'embarquent). local = clone : outil à clone git (morfTools, morfPackages), mis à jour depuis morfMonitor par l'agent morfUpdate (cible clone_targets de morfupdate.json). Pas morfSystem (documentation).",
   "ecosystem_projects": [
     { "label": "morfBeacon",   "repo": "morfBeacon",   "kind": "library", "local": "vendor_beacon" },
     { "label": "morfDeploy",   "repo": "morfDeploy",   "kind": "tool",    "local": "vendor_deploy" },
