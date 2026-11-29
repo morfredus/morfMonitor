@@ -137,8 +137,8 @@ morfDashboard et le navigateur lisent les mêmes routes.
 | État général | Identité de la machine, uptime, santé du service, résumé des anomalies |
 | Ressources | CPU, mémoire, charge, swap, stockage, températures, **bridage** |
 | Réseau | Interfaces, IPv4/IPv6, MAC, état du lien |
-| Services morfSystem | Unités systemd (dont morfUpdate, sans bouton d'auto-mise à jour), bibliothèques et outils (Beacon, Deploy, Packages, Tools), sondes, versions, bouton **Mettre à jour** (délègue à morfUpdate sur 127.0.0.1 ; le projet envoyé est le dépôt GitHub, pas le libellé). Voir la notice TESTER-MISE-A-JOUR-LOCALE du dépôt morfSystem. |
-| Écosystème | Services découverts par morfBeacon, version, dernier heartbeat et lien vers l'interface Web qu'ils déclarent |
+| Services morfSystem | Unités systemd (dont morfUpdate, sans bouton d'auto-mise à jour), carte « Outils du parc » (Packages, Tools : clones git, avec bouton), sondes, versions, bouton **Mettre à jour** (délègue à morfUpdate sur 127.0.0.1 ; le projet envoyé est le dépôt GitHub, pas le libellé). Voir la notice TESTER-MISE-A-JOUR-LOCALE du dépôt morfSystem. |
+| Écosystème | Services découverts par morfBeacon, version, dernier heartbeat et lien vers l'interface Web qu'ils déclarent ; carte en lecture seule « Bibliothèques embarquées » (Beacon, Deploy : version compilée dans ce morfMonitor, alignée à la mise à jour des projets qui les embarquent) |
 | Diagnostic | Anomalies détectées, cause du dernier redémarrage, configuration partagée |
 
 Les deux interfaces répondent à des questions différentes, et c'est pourquoi

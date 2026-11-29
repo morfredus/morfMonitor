@@ -99,8 +99,8 @@ like any other client. morfDashboard and the browser read the same routes.
 | État général | Machine identity, uptime, service health, anomaly summary |
 | Ressources | CPU, memory, load, swap, storage, processes |
 | Réseau | Interfaces, IPv4/IPv6, MAC, link state |
-| Services morfSystem | systemd units (including morfUpdate, no self-update button), libraries/tools (Beacon, Deploy, Packages, Tools), probes, versions, **Update** button (delegates to morfUpdate on 127.0.0.1; GitHub repo name, not the display label). See the morfSystem TESTER-MISE-A-JOUR-LOCALE notice. |
-| Écosystème | Services discovered over morfBeacon, with version, last heartbeat and a link to any web interface they declare |
+| Services morfSystem | systemd units (including morfUpdate, no self-update button), "Outils du parc" card (Packages, Tools: git clones, with the button), probes, versions, **Update** button (delegates to morfUpdate on 127.0.0.1; GitHub repo name, not the display label). See the morfSystem TESTER-MISE-A-JOUR-LOCALE notice. |
+| Écosystème | Services discovered over morfBeacon, with version, last heartbeat and a link to any web interface they declare; read-only "Bibliothèques embarquées" card (Beacon, Deploy: version compiled into this morfMonitor, aligned when the projects embedding them are updated) |
 | Diagnostic | Detected anomalies, last reboot cause, shared configuration state |
 
 The two interfaces answer different questions, which is why both exist:
