@@ -3,6 +3,12 @@
 Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 et du [versionnage sémantique](https://semver.org/lang/fr/). 
 
+## [0.28.1] - 2026-11-29
+
+### Fixed
+
+- The web interface no longer stays empty with "runCell is not defined": the new "Bibliothèques embarquées" card of the Ecosystem tab called a helper local to the Services tab, which aborted every refresh (all tabs showed "Service injoignable"). The card now prints the embedded version directly.
+
 ## [0.28.0] - 2026-11-29
 
 ### Added

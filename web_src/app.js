@@ -1052,7 +1052,7 @@ function renderEcosysteme(all) {
          </tr></thead><tbody>` +
         vendored.map((v) => `<tr>
           <td>${esc(v.service)}</td>
-          <td class="mono">${runCell(v)}</td>
+          <td class="mono">${esc(v.running || '-')}</td>
           <td class="mono">${esc(v.latest || '-')}</td>
           <td>${v.state === 'Mise à jour disponible'
               ? badge('off', 'release plus récente publiée')
