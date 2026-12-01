@@ -3,6 +3,18 @@
 Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 et du [versionnage sémantique](https://semver.org/lang/fr/). 
 
+## [0.28.3] - 2026-12-01
+
+### Changed
+
+- Comments and documentation no longer name the former sandbox folder `01-Travail` (renamed in the workspace): the examples now say "the sandbox folder". No code change.
+
+## [0.28.2] - 2026-12-01
+
+### Changed
+
+- The neighbouring-clone version lookup also searches `Codage/01-morfSystem` (production) and `Codage/01-morfSystem_travail` (sandbox), the new names of the workspace folders. The former `Codage/morfSystem` and `Codage/01-Travail` locations are still tried, so machines that keep the old names keep working.
+
 ## [0.28.1] - 2026-11-29
 
 ### Fixed

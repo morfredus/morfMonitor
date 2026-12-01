@@ -117,7 +117,9 @@ QString cloneVersion(const QString& repo) {
         roots << env;
     roots << QDir::home().filePath(QStringLiteral("morfSystem"));
     roots << QDir::home().filePath(QStringLiteral("Codage/morfSystem"));
+    roots << QDir::home().filePath(QStringLiteral("Codage/01-morfSystem"));
     roots << QDir::home().filePath(QStringLiteral("Codage/01-Travail"));
+    roots << QDir::home().filePath(QStringLiteral("Codage/01-morfSystem_travail"));
     QDir walk(QCoreApplication::applicationDirPath());
     for (int i = 0; i < 8; ++i) {
         roots << walk.absolutePath();

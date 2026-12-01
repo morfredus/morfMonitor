@@ -1,7 +1,7 @@
 # Resynchronise la copie vendorée de morfBeacon dans third_party/morf/beacon
 # depuis le dépôt source voisin.
 #
-# Source par défaut : le dossier parent du projet (ex. 01-Travail/).
+# Source par défaut : le dossier parent du projet (ex. le dossier sandbox).
 # Surcharge possible : $env:MORF_SRC_BASE = "C:\chemin\vers\depots"
 $ErrorActionPreference = "Stop"
 
