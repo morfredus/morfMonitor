@@ -3,6 +3,12 @@
 Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 et du [versionnage sémantique](https://semver.org/lang/fr/). 
 
+## [0.28.4] - 2026-12-07
+
+### Fixed
+
+- CI workflows regenerated: they now run on a push to any branch (dev, feature, merge into main) and on a v* tag whose commit has no successful run yet, and the packages of a release are downloaded from that run, never built locally.
+
 ## [0.28.3] - 2026-12-01
 
 ### Changed
