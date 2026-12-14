@@ -3,6 +3,12 @@
 Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 et du [versionnage sémantique](https://semver.org/lang/fr/). 
 
+## [0.28.5] - 2026-12-15
+
+### Added
+
+- morfGateway declared in the example parc configuration (systemd service and beacon app, 8795).
+
 ## [0.28.4] - 2026-12-07
 
 ### Fixed
