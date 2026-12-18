@@ -101,13 +101,12 @@ morfAnalytics.
 ### Distinguer le type de machine
 
 La page Écosystème affiche naturellement plusieurs instances d'un même
-service : morfMonitor sur Raspberry Pi, sur PC Linux, sur MacBook ; GatewayLab
-et MeteoHub sur ESP32. À terme, une colonne ou un badge pourrait préciser la
+service : morfMonitor sur Raspberry Pi, sur PC Linux, sur MacBook ; MeteoHub
+sur ESP32. À terme, une colonne ou un badge pourrait préciser la
 nature de chaque équipement :
 
 | Application | Machine | Type |
 |---|---|---|
-| GatewayLab | esp32… | ESP32 |
 | MeteoHub | esp32… | ESP32 |
 | morfAnalytics | pi4fred | Service |
 | morfMonitor | pi4fred | Superviseur |

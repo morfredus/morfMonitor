@@ -75,7 +75,7 @@
 }
   ],
 
-  "_comment_network": "Equipements surveilles par sonde reseau : on teste l'ouverture d'un port TCP, 'host' acceptant un nom mDNS ou une IP fixe. C'est le mecanisme de DERNIER RECOURS, pour un equipement qui n'annonce pas sa presence. Il suppose de connaitre son adresse a l'avance -- l'inverse d'une decouverte. Preferer 'beacon_apps' des que l'equipement emet un heartbeat morfbeacon/1 : MeteoHub y est passe (voir plus bas), GatewayLab le peut aussi depuis sa version 1.7.0.",
+  "_comment_network": "Equipements surveilles par sonde reseau : on teste l'ouverture d'un port TCP, 'host' acceptant un nom mDNS ou une IP fixe. C'est le mecanisme de DERNIER RECOURS, pour un equipement qui n'annonce pas sa presence. Il suppose de connaitre son adresse a l'avance -- l'inverse d'une decouverte. Preferer 'beacon_apps' des que l'equipement emet un heartbeat morfbeacon/1 : MeteoHub y est passe (voir plus bas).",
   "network_services": [],
 
   "_comment_probe_grace": "Delai de grace avant la premiere sonde reseau, en secondes d'uptime. Une sonde resout un nom mDNS par multicast : on laisse le WiFi s'associer et se stabiliser pour ne pas perturber sa connexion au demarrage.",

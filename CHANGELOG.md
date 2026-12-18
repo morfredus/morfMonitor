@@ -3,6 +3,12 @@
 Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 et du [versionnage sémantique](https://semver.org/lang/fr/). 
 
+## [0.28.6] - 2026-12-18
+
+### Removed
+
+- GatewayLab (archived, replaced by LanAtlas) removed from the docs and examples.
+
 ## [0.28.5] - 2026-12-15
 
 ### Added
