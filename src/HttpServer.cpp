@@ -5,6 +5,7 @@
  */
 
 #include "morfmonitor/HttpServer.h"
+#include <morfbeacon/PortAllocator.h>
 #include "morfmonitor/OriginCheck.h"
 #include "morfmonitor/ModuleRegistry.h"
 #include "morfmonitor/MonitorModule.h"
@@ -106,7 +107,8 @@ bool HttpServer::start() {
     QHostAddress addr(m_config.bindAddress);
     if (addr.isNull())
         addr = QHostAddress(QHostAddress::AnyIPv4);
-    return m_server->listen(addr, m_config.httpPort);
+    // Port prefere occupe : prendre le suivant, l'annonce morfBeacon porte le port reel.
+    return morfbeacon::listenPreferred(*m_server, addr, m_config.httpPort);
 }
 
 void HttpServer::stop()            { m_server->close(); }

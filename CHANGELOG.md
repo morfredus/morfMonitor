@@ -3,6 +3,14 @@
 Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 et du [versionnage sémantique](https://semver.org/lang/fr/). 
 
+## [0.28.7] - 2026-12-24
+
+### Changed
+
+- **The HTTP port is now a preference.** When it is taken, the service listens on the first
+  free port in 8788-9199 and announces it through morfBeacon instead of failing to start.
+  morfBeacon vendored 0.9.0.
+
 ## [0.28.6] - 2026-12-18
 
 ### Removed
