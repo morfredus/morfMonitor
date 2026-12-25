@@ -3,6 +3,20 @@
 Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 et du [versionnage sémantique](https://semver.org/lang/fr/). 
 
+## [0.28.10] - 2026-12-25
+
+### Fixed
+
+- morfBeacon 0.9.1: a service moved to another port returns to its preferred port once it is free.
+
+## [0.28.9] - 2026-12-25
+
+### Fixed
+
+- The web link of a service whose port was automatically reassigned kept the old port until the
+  service changed version.
+- Alerts are sent to the morfNotify found by its `notification` capability, not to port 8789.
+
 ## [0.28.8] - 2026-12-25
 
 ### Added

@@ -845,7 +845,9 @@ void MonitorModule::onBeaconDatagram() {
             s.webUi         = it->webUi;
             s.api           = it->api;
             s.hardware      = it->hardware;
-            const bool sameVersion = (it->version == s.version);
+            // Un port qui change (attribution automatique) perime aussi le detail :
+            // le lien vers l'interface le porte.
+            const bool sameVersion = (it->version == s.version && it->statusPort == s.statusPort);
             s.detailFetched = it->detailFetched && sameVersion;
             // On conserve le back-off tant que la version ne change pas. Une
             // nouvelle version est un service a redecouvrir : on repart a zero,
@@ -1106,10 +1108,22 @@ void MonitorModule::pushNotification(const QString& title, const QString& messag
     payload["level"]   = level;
     payload["targets"] = QJsonArray::fromStringList(alertTargets());
 
-    // morfNotify ecoute en local (port 8789 du parc) ; surchargeable pour un cas
-    // particulier. POST asynchrone, best-effort : on ne bloque JAMAIS la boucle
-    // d'evenements (une notification ratee ne doit pas nuire a la supervision).
+    // morfNotify est cherche par sa capacite, comme partout : son port peut avoir ete
+    // reattribue. Celui de cette machine est prefere ; 8789 ne reste qu'en dernier
+    // recours, avant qu'il ne se soit annonce. POST asynchrone, best-effort : on ne
+    // bloque JAMAIS la boucle d'evenements.
     QString url = qEnvironmentVariable("MORFNOTIFY_URL").trimmed();
+    if (url.isEmpty()) {
+        const qint64 oldest = QDateTime::currentSecsSinceEpoch() - m_config.beaconOfflineAfterS();
+        for (const BeaconSeen& s : std::as_const(m_beaconSeen)) {
+            if (!s.capabilities.contains(QStringLiteral("notification")) || s.statusPort == 0
+                || s.sourceIp.isEmpty() || s.lastSeen < oldest)
+                continue;
+            url = QStringLiteral("http://%1:%2/notify").arg(s.sourceIp).arg(s.statusPort);
+            if (s.host.compare(QHostInfo::localHostName(), Qt::CaseInsensitive) == 0)
+                break;
+        }
+    }
     if (url.isEmpty())
         url = QStringLiteral("http://127.0.0.1:8789/notify");
 
