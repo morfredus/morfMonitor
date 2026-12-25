@@ -3,6 +3,12 @@
 Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 et du [versionnage sémantique](https://semver.org/lang/fr/). 
 
+## [0.28.8] - 2026-12-25
+
+### Added
+
+- morfIoT declared in the example parc configuration (systemd service and beacon app, 8796).
+
 ## [0.28.7] - 2026-12-24
 
 ### Changed

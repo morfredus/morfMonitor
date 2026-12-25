@@ -37,6 +37,12 @@
   "repo": "morfGateway"
 },
 {
+  "unit": "morfiot",
+  "label": "morfIoT",
+  "enabled": true,
+  "repo": "morfIoT"
+},
+{
   "unit": "morfmonitor",
   "label": "morfMonitor",
   "enabled": true,
@@ -101,6 +107,7 @@
     { "app": "morfAnalytics", "label": "morfAnalytics", "enabled": true },
     { "app": "morfCollector", "label": "morfCollector", "enabled": true },
     { "app": "morfGateway",   "label": "morfGateway",   "enabled": true },
+    { "app": "morfIoT",       "label": "morfIoT",       "enabled": true },
     { "app": "morfNotify",    "label": "morfNotify",    "enabled": true },
     { "app": "morfSensor",    "label": "morfSensor",    "enabled": true },
     { "app": "morfSync",      "label": "morfSync",      "enabled": true },
