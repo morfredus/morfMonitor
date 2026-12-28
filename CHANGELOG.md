@@ -3,6 +3,12 @@
 Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 et du [versionnage sémantique](https://semver.org/lang/fr/). 
 
+## [0.28.11] - 2026-12-26
+
+### Changed
+
+- morfUpdate vendored 0.12.0 (update window texts only; no behaviour change for the service).
+
 ## [0.28.10] - 2026-12-25
 
 ### Fixed
